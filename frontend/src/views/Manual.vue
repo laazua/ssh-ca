@@ -279,9 +279,17 @@ cat ~/.ssh/id_ed25519.pub
 
           <!-- Step 3 -->
           <div class="step-block">
-            <h4><el-tag type="primary" size="small">Step 3</el-tag> 上传用户公钥 <el-tag size="small" type="warning">管理员操作</el-tag></h4>
-            <p>在用户列表中找到刚创建的用户，点击 <strong>编辑</strong>，在「公钥」文本框中填入用户提交的公钥内容：</p>
-            <pre class="code-block"><code># 将用户提交的公钥内容完整填入
+            <h4><el-tag type="primary" size="small">Step 3</el-tag> 管理员上传公钥 <el-tag size="small" type="warning">管理员操作</el-tag></h4>
+            <el-alert title="⚠️ 重要：公钥从哪里来？" type="warning" :closable="false" show-icon class="step-alert">
+              <p><strong>公钥不是管理系统生成的，也不是管理员生成的。</strong></p>
+              <p>公钥来自 <strong>用户本人</strong>（即需要使用 SSH 登录的人）。用户在 <strong>自己的电脑上</strong> 执行 <code>ssh-keygen -t ed25519</code> 后，会得到一对密钥文件：</p>
+              <pre class="code-block code-inline"><code>~/.ssh/
+├── id_ed25519      🔒 私钥 → 用户自己保管，绝不能泄露
+└── id_ed25519.pub  🔓 公钥 → 复制内容发给管理员</code></pre>
+              <p>用户将 <code>id_ed25519.pub</code> 文件的内容（以 <code>ssh-ed25519</code> 开头的一串文本）通过邮件、即时消息等方式发送给管理员。</p>
+            </el-alert>
+            <p>管理员在用户列表中找到刚创建的用户，点击 <strong>编辑</strong>，在「公钥」文本框中填入用户发来的公钥内容：</p>
+            <pre class="code-block"><code># 将用户提交的公钥内容完整粘贴到此处
 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... zhangsan@example.com</code></pre>
             <el-alert title="注意" type="info" :closable="false" show-icon class="step-alert">
               填入公钥后保存，用户的状态会显示「有」公钥标签，此时才可以签发证书。
