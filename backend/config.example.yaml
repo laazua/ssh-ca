@@ -1,0 +1,57 @@
+# ==========================================
+# SSH CA 管理系统配置 — 示例文件
+# ==========================================
+# 使用方式:
+#   1. 复制本文件为 config.yaml
+#   2. 按需修改配置
+#   3. 敏感信息通过环境变量设置，不要填入 config.yaml
+# ==========================================
+#
+# 配置加载优先级（低 → 高）：
+#   1. 代码默认值 → 2. config.yaml → 3. 环境变量
+# ==========================================
+#
+# ⚠️  安全配置指引
+# 生产环境必须通过环境变量设置以下敏感信息:
+#   SSHCA_JWT_SECRET     — JWT 签名密钥（必须修改）
+#   SSHCA_DB_PASS        — 数据库密码（必须修改）
+#   SSHCA_DB_HOST        — 数据库地址
+#   SSHCA_DB_PORT        — 数据库端口
+#   SSHCA_DB_USER        — 数据库用户
+#   SSHCA_DB_NAME        — 数据库名
+# ==========================================
+
+# ---------- 服务器 ----------
+server:
+  # 监听端口（环境变量: SSHCA_PORT）
+  port: 8443
+
+  # JWT 签名密钥（环境变量: SSHCA_JWT_SECRET）
+  # 生产环境必须修改，建议使用 openssl rand -hex 32 生成
+  jwt_secret: "your-jwt-secret-please-change-me"
+
+# ---------- 数据库 ----------
+database:
+  # PostgreSQL 连接配置（环境变量可覆盖各字段）
+  host: "127.0.0.1"
+  port: 5432
+  user: "sshca"
+  password: "your-db-password-please-change-me"
+  dbname: "sshca"
+  sslmode: "disable"
+
+# ---------- CA 目录 ----------
+ca:
+  # CA 基础目录（环境变量: SSHCA_BASE_DIR）
+  base_dir: "./data/ca"
+
+  # 证书存储目录（环境变量: SSHCA_CERTS_DIR）
+  certs_dir: "./data/ca/certs"
+
+  # 密钥撤销列表路径（环境变量: SSHCA_KRL_PATH）
+  krl_path: "./data/ca/krl/revoked_keys"
+
+# ---------- 日志 ----------
+log:
+  # 日志目录（环境变量: SSHCA_LOG_DIR）
+  dir: "./data/ca/logs"

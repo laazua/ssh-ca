@@ -1,0 +1,51 @@
+# ==========================================
+# SSH CA 管理系统 — Git 忽略规则
+# ==========================================
+
+# -------- 构建产物 --------
+backend/build/
+backend/cmd/server/server        # Go 编译产物
+frontend/dist/
+
+# -------- 依赖目录 --------
+frontend/node_modules/
+
+# -------- 运行时数据 --------
+data/
+backend/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# -------- 配置文件（敏感信息）-------
+backend/config.yaml
+!backend/config.example.yaml
+.env
+.env.local
+.env.*.local
+
+# -------- 日志 --------
+*.log
+backend/data/ca/logs/
+logs/
+
+# -------- IDE / 编辑器 --------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# -------- 操作系统 --------
+.DS_Store
+Thumbs.db
+*.bak
+
+# -------- Go --------
+vendor/
+
+# -------- 临时文件 --------
+*.tmp
+*.temp
